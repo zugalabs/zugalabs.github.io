@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum · Zuga Labs</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex, nofollow, noarchive">
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="brand" href="./"><img src="favicon.svg" alt="" class="logo"><span>Zuga Labs</span></a></div></header>
+<main class="legal">
+<h1>Impressum</h1>
+<p>Angaben gemäß § 5 DDG</p>
+<p class="ob" data-v="ZG5hbGhjc3R1ZUQKZnJvZGxlc3PDvEQgOTc0MDQKMjEgLnJ0c3Jlc2lhSwpzYmFMIGFndVoKbGVza8O8WSByYWd5VSBuaW1F"></p>
+<h2>Kontakt</h2>
+<p>E-Mail: <span class="ob" data-v="bW9jLmxpYW1nQHNiYWxhZ3V6" data-mail></span></p>
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+<p><span class="ob" data-v="bGVza8O8WSByYWd5VSBuaW1F"></span>, Anschrift wie oben</p>
+<h2>Haftung für Links</h2>
+<p>Diese Website enthält Links zu externen Websites Dritter (z.&nbsp;B. Google Play), auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich.</p>
+<h2>Verbraucherstreitbeilegung</h2>
+<p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+<p><a href="./">← Zuga Labs</a></p>
+<noscript><p>Bitte aktivieren Sie JavaScript, um Name, Anschrift und E-Mail anzuzeigen (Schutz vor automatischer Erfassung).</p></noscript>
+</main>
+<script>
+// Angaben werden erst im Browser zusammengesetzt, damit Crawler sie nicht im Quelltext finden.
+document.querySelectorAll('.ob').forEach(el => {
+  const t = new TextDecoder().decode(Uint8Array.from(atob(el.dataset.v), c => c.charCodeAt(0))).split('').reverse().join('');
+  if (el.hasAttribute('data-mail')) { const a = document.createElement('a'); a.href = 'mail' + 'to:' + t; a.textContent = t; el.replaceWith(a); }
+  else t.split('\n').forEach((line, i) => { if (i) el.append(document.createElement('br')); el.append(line); });
+});
+</script>
+</body>
+</html>
