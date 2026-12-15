@@ -59,7 +59,7 @@ APPS = [
     },
     {
         "id": "mi-jornada", "name": "Mi Jornada", "pkg": "com.euyuksel.mijornada", "live": False,
-        "langs": "ES", "privacy": "apps/mi-jornada/privacidad.html",
+        "langs": "ES · EN", "privacy": "apps/mi-jornada/privacidad.html",
         "tag": {"tr": "Meksika · mesai takibi", "de": "Mexiko · Arbeitszeit", "en": "Mexico · work hours", "ar": "المكسيك · ساعات العمل", "uk": "Мексика · робочий час", "es": "México · jornada laboral"},
         "desc": {
             "tr": "Meksika'da çalışanlar için giriş-çıkış kaydı. 2030'a kadar 48'den 40 saate inen yasal haftalık sınıra göre fazla mesaiyi ve ücretini hesaplar.",
