@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haftalık çalışma planı hazırla · Sınava Kaç Gün</title>
-<meta name="description" content="Öğrencin için haftalık çalışma planı hazırla, QR kod ya da link olarak ver. Hesap yok, sunucu yok: plan QR kodun içinde taşınır.">
+<title>Öğrenci veya grup için haftalık çalışma planı hazırla · Sınava Kaç Gün</title>
+<meta name="description" content="Öğrencin veya grubun için haftalık çalışma planı hazırla, QR kod ya da link olarak ver. Hesap yok, sunucu yok: plan QR kodun içinde taşınır.">
 <meta name="theme-color" content="#0b5f6b">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -83,8 +83,8 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
 
   <!-- Eğitmen formu -->
   <section id="tutor">
-    <h1>Öğrencine haftalık plan hazırla</h1>
-    <p class="muted">Ders başına haftalık süre ve soru hedefi gir; bir QR kod ve link oluşsun. Öğrenci kodu <strong>Sınava Kaç Gün</strong> uygulamasıyla okutur, ilerlemesini kendi telefonunda takip eder. Hesap yok, kayıt yok: planın tamamı QR kodun içinde, hiçbir sunucuya gönderilmez.</p>
+    <h1>Öğrencin veya grubun için haftalık plan hazırla</h1>
+    <p class="muted">Ders başına haftalık süre ve soru hedefi gir; bir QR kod ve link oluşsun. Öğrenci veya gruptaki her öğrenci kodu <strong>Sınava Kaç Gün</strong> uygulamasıyla okutur, ilerlemesini kendi telefonunda takip eder. Hesap yok, kayıt yok: planın tamamı QR kodun içinde, hiçbir sunucuya gönderilmez.</p>
 
     <form class="box no-print" id="form" autocomplete="off">
       <div class="grid2">
@@ -112,12 +112,13 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
       <div class="out">
         <canvas id="qr" width="260" height="260" role="img" aria-label="Plan QR kodu"></canvas>
         <div>
-          <p style="margin-top:0"><strong>Öğrenci ne yapacak?</strong></p>
+          <p style="margin-top:0"><strong>Öğrenci veya grup ne yapacak?</strong></p>
           <ol class="steps">
             <li><em>Sınava Kaç Gün</em> uygulamasını aç.</li>
             <li><em>Ayarlar → Eğitmen planı → QR ile plan ekle</em>'ye dokun.</li>
             <li>Bu kodu okut ve <em>Planı kaydet</em>'e dokun.</li>
           </ol>
+          <p class="warn" style="margin-top:10px">💡 <strong>Planı bir gruba gönder:</strong> Linki ya da QR görselini WhatsApp grubuna tek seferde gönderebilirsin. Gruptaki her öğrenci planı kendi telefonuna ekler, ilerlemesini kendi takip eder.</p>
           <p class="muted small">Uzaktan mı? Linki ya da indirdiğin QR görselini WhatsApp veya e-postayla gönder. Öğrenci linki telefonda açar ya da görseli kaydedip uygulamada <em>Galeriden QR seç</em>'e dokunur.</p>
           <div class="link" id="link"></div>
           <div class="actions no-print">
