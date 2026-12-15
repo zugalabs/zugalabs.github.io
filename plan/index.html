@@ -95,6 +95,7 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
 
       <label>Hızlı ekle</label>
       <div class="chips" id="presets"></div>
+      <p class="muted small" id="list-src" style="margin:-6px 0 14px"></p>
 
       <div class="rows" id="rows"></div>
       <div class="actions"><button type="button" class="btn btn-line" id="add">+ Ders ekle</button></div>
@@ -140,6 +141,7 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
   </div>
 </footer>
 
+<script type="application/json" id="subjects-fallback">{"format":1,"version":1,"updatedAt":"2026-12-15","note":"Kodlar (code) QR planlarında saklanır: bir kod asla silinmez ya da başka derse verilmez. Kaldırılan ders için \"retired\": true eklenir. TYT'de Geometri resmi olarak Temel Matematik testinin parçasıdır; çalışma planında ayrı ders olarak tutulur.","sources":[{"group":"lgs","title":"MEB: LGS kapsamındaki merkezi sınava ilişkin sıkça sorulan sorular","url":"https://www.meb.gov.tr/lgs-kapsamindaki-merkezi-sinava-iliskin-sikca-sorulan-sorular-yanitlandi/haber/36796/tr"},{"group":"tyt,ayt-say,ayt-ea,ayt-soz","title":"ÖSYM: YKS sınav grubu ve kılavuz","url":"https://www.osym.gov.tr/SinavGrubu/Index/2"}],"subjects":[{"code":"tr","name":"Türkçe","full":"Türkçe","aliases":[]},{"code":"mat","name":"Matematik","full":"Matematik","aliases":["Temel Matematik","Mat"]},{"code":"geo","name":"Geometri","full":"Geometri","aliases":[]},{"code":"fen","name":"Fen Bilimleri","full":"Fen Bilimleri","aliases":["Fen"]},{"code":"fiz","name":"Fizik","full":"Fizik","aliases":[]},{"code":"kim","name":"Kimya","full":"Kimya","aliases":[]},{"code":"bio","name":"Biyoloji","full":"Biyoloji","aliases":[]},{"code":"sos","name":"Sosyal Bilimler","full":"Sosyal Bilimler","aliases":["Sosyal"]},{"code":"edb","name":"Edebiyat","full":"Türk Dili ve Edebiyatı","aliases":["Türk Edebiyatı","Dil ve Anlatım"]},{"code":"tar","name":"Tarih","full":"Tarih","aliases":["Tarih-1","Tarih-2"]},{"code":"cog","name":"Coğrafya","full":"Coğrafya","aliases":["Coğrafya-1","Coğrafya-2"]},{"code":"fel","name":"Felsefe","full":"Felsefe Grubu","aliases":["Psikoloji","Sosyoloji","Mantık"]},{"code":"din","name":"Din Kültürü","full":"Din Kültürü ve Ahlak Bilgisi","aliases":["Din","Din Kültürü ve Ahlak"]},{"code":"ink","name":"İnkılap Tarihi","full":"T.C. İnkılap Tarihi ve Atatürkçülük","aliases":["İnkılap","Atatürkçülük"]},{"code":"ydl","name":"İngilizce","full":"Yabancı Dil","aliases":["Yabancı Dil","İngilizce"]}],"groups":[{"id":"lgs","name":"LGS","subjects":["tr","mat","fen","ink","din","ydl"]},{"id":"tyt","name":"TYT","subjects":["tr","mat","geo","fiz","kim","bio","tar","cog","fel","din"]},{"id":"ayt-say","name":"AYT Sayısal","subjects":["mat","geo","fiz","kim","bio"]},{"id":"ayt-ea","name":"AYT Eşit Ağırlık","subjects":["mat","geo","edb","tar","cog"]},{"id":"ayt-soz","name":"AYT Sözel","subjects":["edb","tar","cog","fel","din"]}]}</script>
 <script src="qrcode.js"></script>
 <script>
 // Biçim, uygulamadaki src/lib/plan.ts ile aynıdır; birini değiştirirsen ötekini de değiştir.
@@ -150,15 +152,15 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
   const PAGE = 'https://zugalabs.github.io/plan/';
   const PKG = 'com.euyuksel.sinavsayac';
   const PLAY = 'https://play.google.com/store/apps/details?id=' + PKG;
+  const SUBJECTS_URL = 'https://euyuksel.github.io/sinav-sayac-web/subjects.json';
   const L = { title: 60, subjects: 15, name: 30, minutes: 6000, questions: 5000, subjectNote: 80, note: 200 };
-  const PRESETS = {
-    'TYT': ['Türkçe', 'Matematik', 'Geometri', 'Fen', 'Sosyal'],
-    'AYT Sayısal': ['Matematik', 'Geometri', 'Fizik', 'Kimya', 'Biyoloji'],
-    'AYT Eşit Ağırlık': ['Matematik', 'Geometri', 'Edebiyat', 'Tarih', 'Coğrafya'],
-    'LGS': ['Türkçe', 'Matematik', 'Fen', 'İnkılap Tarihi', 'Din Kültürü', 'İngilizce'],
-    'KPSS': ['Türkçe', 'Matematik', 'Tarih', 'Coğrafya', 'Vatandaşlık'],
-  };
   const $ = (id) => document.getElementById(id);
+
+  // ---- Ders listesi (uygulamayla aynı kaynak; açılamazsa sayfadaki yedek kopya) ----
+  let LIST = JSON.parse($('subjects-fallback').textContent);
+  const norm = (s) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, ' ').trim();
+  const byCode = (c) => LIST.subjects.find((s) => s.code === c);
+  const byName = (n) => { const k = norm(n); return k ? LIST.subjects.find((s) => !s.retired && [s.name, s.full, ...s.aliases].some((x) => norm(x) === k)) : undefined; };
 
   // ---- base64url + UTF-8 ----
   const enc = (text) => {
@@ -183,7 +185,11 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
   };
 
   function encodePlan(p) {
-    const subjects = p.subjects.map((s) => (s.note ? [s.name, s.minutes, s.questions, s.note] : [s.name, s.minutes, s.questions]));
+    const subjects = p.subjects.map((s) => {
+      const def = byName(s.name);
+      const id = def ? '@' + def.code : s.name.replace(/^@+/, '');
+      return s.note ? [id, s.minutes, s.questions, s.note] : [id, s.minutes, s.questions];
+    });
     const arr = [VERSION, p.title, p.start, subjects];
     if (p.note) arr.push(p.note);
     return enc(JSON.stringify(arr));
@@ -202,7 +208,9 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
         const [name, minutes, questions, sNote] = s;
         if (!isStr(name, L.name, 1) || !isInt(minutes, L.minutes) || !isInt(questions, L.questions)) return null;
         if (sNote !== undefined && !isStr(sNote, L.subjectNote)) return null;
-        out.push({ name, minutes, questions, note: sNote || '' });
+        const def = name.startsWith('@') ? byCode(name.slice(1)) : null;
+        if (name.startsWith('@') && !def) return null;
+        out.push({ name: def ? def.name : name, minutes, questions, note: sNote || '' });
       }
       return { title, start, subjects: out, note: note || '' };
     } catch {
@@ -253,22 +261,39 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
 
   const dl = document.createElement('datalist');
   dl.id = 'subjects';
-  ['Matematik', 'Türkçe', 'Geometri', 'Fen', 'Sosyal', 'Fizik', 'Kimya', 'Biyoloji', 'Tarih', 'Coğrafya', 'Edebiyat', 'Felsefe', 'İngilizce', 'İnkılap Tarihi', 'Din Kültürü', 'Paragraf', 'Problemler']
-    .forEach((n) => { const o = document.createElement('option'); o.value = n; dl.append(o); });
   document.body.append(dl);
 
-  for (const [name, list] of Object.entries(PRESETS)) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = name;
-    b.onclick = () => {
-      const have = [...rows.querySelectorAll('.f-name')].map((x) => x.value.trim().toLocaleLowerCase('tr'));
-      [...rows.children].forEach((r) => { if (!r.querySelector('.f-name').value.trim()) r.remove(); });
-      list.forEach((n) => { if (!have.includes(n.toLocaleLowerCase('tr'))) addRow({ name: n }); });
-      if (!rows.children.length) addRow();
-      update();
-    };
-    $('presets').append(b);
+  function renderList() {
+    dl.replaceChildren();
+    LIST.subjects.filter((x) => !x.retired).forEach((x) => { const o = document.createElement('option'); o.value = x.name; if (x.full !== x.name) o.label = x.full; dl.append(o); });
+    $('presets').replaceChildren();
+    for (const g of LIST.groups) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = g.name;
+      b.title = g.subjects.map((c) => (byCode(c) || {}).full).filter(Boolean).join(', ');
+      b.onclick = () => {
+        const have = [...rows.querySelectorAll('.f-name')].map((x) => norm(x.value));
+        [...rows.children].forEach((r) => { if (!r.querySelector('.f-name').value.trim()) r.remove(); });
+        g.subjects.map(byCode).filter((d) => d && !d.retired).forEach((d) => { if (!have.includes(norm(d.name))) addRow({ name: d.name }); });
+        if (!rows.children.length) addRow();
+        update();
+      };
+      $('presets').append(b);
+    }
+    const src = (LIST.sources || []).map((x) => `<a href="${encodeURI(x.url)}" rel="noopener">${x.title.replace(/[<>&]/g, '')}</a>`).join(' · ');
+    $('list-src').innerHTML = `Ders listesi: LGS için MEB, TYT/AYT için ÖSYM. Güncelleme: ${LIST.updatedAt.replace(/[^0-9-]/g, '')}${src ? ' · ' + src : ''}. Listede olmayan bir dersi de yazabilirsin.`;
   }
+  renderList();
+  // Açılış, güncel liste gelince (en geç 3 sn) yapılır; böylece yeni ders kodlu linkler de çözülür.
+  const listReady = Promise.race([
+    fetch(SUBJECTS_URL, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j && j.format === 1 && Array.isArray(j.subjects) && Array.isArray(j.groups) && j.version >= LIST.version) { LIST = j; renderList(); }
+      })
+      .catch(() => {}),
+    new Promise((r) => setTimeout(r, 3000)),
+  ]);
 
   function readForm() {
     const errors = [];
@@ -282,8 +307,10 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
       const note = r.querySelector('.f-note').value.trim();
       if (!name && !hRaw && !qRaw && !note) continue;
       if (!name) { errors.push('Her satıra bir ders adı yaz.'); continue; }
-      const key = name.toLocaleLowerCase('tr');
+      const def = byName(name);
+      const key = def ? '@' + def.code : norm(name);
       if (seen.has(key)) { errors.push(`"${name}" iki kez yazılmış.`); continue; }
+      if (name.startsWith('@')) { errors.push('Ders adı @ ile başlayamaz.'); continue; }
       seen.add(key);
       const minutes = Math.round((Number(hRaw) || 0) * 60);
       const questions = Math.round(Number(qRaw) || 0);
@@ -354,6 +381,9 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
   }
 
   // ---- Açılış ----
+  if (/[#&]p=/.test(location.hash)) $('tutor').classList.add('hidden');
+  else { addRow(); addRow(); addRow(); }
+  listReady.then(() => {
   const m = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash);
   const fromLink = m ? decodePlan(m[1]) : null;
   $('start').value = todayKey();
@@ -379,9 +409,11 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
       window.scrollTo(0, 0);
     };
   } else {
+    $('tutor').classList.remove('hidden');
     if (m) $('err').textContent = 'Linkteki plan okunamadı. Yeni bir plan hazırlayabilirsin.';
-    addRow(); addRow(); addRow();
+    if (!rows.children.length) { addRow(); addRow(); addRow(); }
   }
+  });
 })();
 </script>
 </body>
