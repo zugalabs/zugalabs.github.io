@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenci veya grup için haftalık çalışma planı hazırla · Sınava Kaç Gün</title>
+<meta name="description" content="Öğrencin veya grubun için haftalık çalışma planı hazırla, QR kod ya da link olarak ver. Hesap yok, sunucu yok: plan QR kodun içinde taşınır.">
+<meta name="theme-color" content="#0b5f6b">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.planp{max-width:820px;margin:0 auto;padding:36px 20px 80px}
+.planp h1{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:.5rem}
+.planp h2{font-size:1.15rem;margin:0 0 .8rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-top:20px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+input:focus,textarea:focus{outline:2px solid var(--sea-2);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.srow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,2fr) 36px;gap:8px;align-items:end}
+.srow label{font-size:.75rem;font-weight:600;color:var(--muted)}
+.srow:not(:first-child) label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.del{height:40px;width:36px;border:1px solid var(--line);background:none;border-radius:10px;color:var(--muted);font-size:1.1rem;cursor:pointer}
+.del:hover{color:#c0392b;border-color:#c0392b}
+@media (max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr 1fr 36px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .srow .c-name{grid-column:1/3}.srow .c-note{grid-column:1/4}.srow .del{grid-row:1;grid-column:3}
+  .srow:not(:first-child) label{position:static;width:auto;height:auto;clip:auto}
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .85rem/1 inherit;cursor:pointer}
+.chip:hover{border-color:var(--sea-2)}
+.btn{cursor:pointer;font-family:inherit}
+.btn-line{border-color:var(--line);background:var(--card);color:var(--ink)}
+.btn-line:hover{border-color:var(--sea-2)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.warn{background:color-mix(in srgb,var(--sun) 14%,var(--card));border-radius:12px;padding:10px 14px;font-size:.9rem;margin:14px 0 0}
+.err{color:#c0392b;font-size:.9rem;min-height:1.2em;margin:8px 0 0}
+.out{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+@media (max-width:640px){.out{grid-template-columns:1fr}}
+#qr{width:260px;height:260px;image-rendering:pixelated;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.link{word-break:break-all;font-size:.85rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-height:6.5em;overflow:auto}
+ol.steps{padding-left:1.2em;margin:.4rem 0 0}
+.sum td{padding:4px 14px 4px 0;vertical-align:top}
+.sum td:last-child{color:var(--muted)}
+.hidden{display:none!important}
+@media print{
+  .top,.no-print,.foot{display:none!important}
+  .box{box-shadow:none;border:0}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../"><img src="../favicon.svg" alt="" class="logo"><span>Zuga Labs</span></a>
+  </div>
+</header>
+
+<main class="planp">
+
+  <!-- Öğrenci linki açtığında -->
+  <section id="student" class="hidden">
+    <h1>Çalışma planın hazır</h1>
+    <p class="muted">Eğitmenin sana haftalık bir plan hazırladı. Planı <strong>Sınava Kaç Gün</strong> uygulamasına ekle; ilerlemen ders ders gösterilsin.</p>
+    <div class="box">
+      <h2 id="s-title"></h2>
+      <p class="muted small" id="s-meta"></p>
+      <p id="s-note" class="muted"></p>
+      <table class="sum"><tbody id="s-body"></tbody></table>
+      <div class="actions">
+        <a class="btn btn-primary" id="s-open" href="#">Uygulamada aç</a>
+        <a class="btn btn-line" href="https://play.google.com/store/apps/details?id=com.euyuksel.sinavsayac" rel="noopener">Uygulamayı indir</a>
+      </div>
+      <p class="muted small">Açılmazsa: uygulamada <em>Ayarlar → Eğitmen planı → QR ile plan ekle</em> ekranında bu sayfanın linkini yapıştır. Plan yalnızca telefonunda saklanır; eğitmenine bilgi gönderilmez.</p>
+    </div>
+    <p class="small"><a href="#" id="s-edit">Eğitmen misin? Bu planı düzenle</a></p>
+  </section>
+
+  <!-- Eğitmen formu -->
+  <section id="tutor">
+    <h1>Öğrencin veya grubun için haftalık plan hazırla</h1>
+    <p class="muted">Ders başına haftalık süre ve soru hedefi gir; bir QR kod ve link oluşsun. Öğrenci veya gruptaki her öğrenci kodu <strong>Sınava Kaç Gün</strong> uygulamasıyla okutur, ilerlemesini kendi telefonunda takip eder. Hesap yok, kayıt yok: planın tamamı QR kodun içinde, hiçbir sunucuya gönderilmez.</p>
+
+    <form class="box no-print" id="form" autocomplete="off">
+      <div class="grid2">
+        <div><label for="title">Plan adı <span class="muted">(isteğe bağlı)</span></label><input id="title" maxlength="60" placeholder="örn. TYT · Ocak 2. hafta"></div>
+        <div><label for="start">Başlangıç günü</label><input id="start" type="date" required></div>
+      </div>
+      <p class="muted small" style="margin:6px 0 16px">Plan bu günden itibaren her 7 günde bir yenilenir. Yeni hafta için farklı bir plan istersen yeni bir QR oluştur.</p>
+
+      <label>Hızlı ekle</label>
+      <div class="chips" id="presets"></div>
+      <p class="muted small" id="list-src" style="margin:-6px 0 14px"></p>
+
+      <div class="rows" id="rows"></div>
+      <div class="actions"><button type="button" class="btn btn-line" id="add">+ Ders ekle</button></div>
+
+      <div style="margin-top:18px"><label for="note">Genel not <span class="muted">(isteğe bağlı)</span></label><textarea id="note" rows="2" maxlength="200" placeholder="örn. Her gün en az 20 paragraf sorusu."></textarea></div>
+
+      <p class="warn">Öğrencilerin bir kısmı 13–15 yaşında. Plana telefon, adres, sosyal medya hesabı gibi iletişim ya da kişisel bilgi yazma.</p>
+      <p class="err" id="err" role="alert"></p>
+      <p class="muted small" id="skip" aria-live="polite" style="margin:4px 0 0"></p>
+    </form>
+
+    <div class="box hidden" id="result">
+      <h2 id="r-title">QR kod</h2>
+      <div class="out">
+        <canvas id="qr" width="260" height="260" role="img" aria-label="Plan QR kodu"></canvas>
+        <div>
+          <p style="margin-top:0"><strong>Öğrenci veya grup ne yapacak?</strong></p>
+          <ol class="steps">
+            <li><em>Sınava Kaç Gün</em> uygulamasını aç.</li>
+            <li><em>Ayarlar → Eğitmen planı → QR ile plan ekle</em>'ye dokun.</li>
+            <li>Bu kodu okut ve <em>Planı kaydet</em>'e dokun.</li>
+          </ol>
+          <p class="warn" style="margin-top:10px">💡 <strong>Planı bir gruba gönder:</strong> Linki ya da QR görselini WhatsApp grubuna tek seferde gönderebilirsin. Gruptaki her öğrenci planı kendi telefonuna ekler, ilerlemesini kendi takip eder.</p>
+          <p class="muted small">Uzaktan mı? Linki ya da indirdiğin QR görselini WhatsApp veya e-postayla gönder. Öğrenci linki telefonda açar ya da görseli kaydedip uygulamada <em>Galeriden QR seç</em>'e dokunur.</p>
+          <div class="link" id="link"></div>
+          <div class="actions no-print">
+            <button type="button" class="btn btn-primary" id="copy">Linki kopyala</button>
+            <button type="button" class="btn btn-line" id="png">QR'ı indir</button>
+            <button type="button" class="btn btn-line" id="print">Yazdır</button>
+          </div>
+          <p class="muted small no-print" id="copied" aria-live="polite"></p>
+        </div>
+      </div>
+      <table class="sum" id="r-sum" style="margin-top:14px"><tbody></tbody></table>
+    </div>
+    <p class="muted small no-print">İpucu: Bu sayfanın adresi planı içerir. Yer imlerine eklersen sonra açıp düzenleyebilirsin.</p>
+  </section>
+</main>
+
+<footer class="foot no-print">
+  <div class="wrap foot-in">
+    <span>© Zuga Labs</span>
+    <nav><a href="../">Zuga Labs</a><a href="https://euyuksel.github.io/sinav-sayac-web/gizlilik.html">Gizlilik</a><a href="../impressum.html">Impressum</a></nav>
+  </div>
+</footer>
+
+<script type="application/json" id="subjects-fallback">{"format":1,"version":1,"updatedAt":"2026-12-15","note":"Kodlar (code) QR planlarında saklanır: bir kod asla silinmez ya da başka derse verilmez. Kaldırılan ders için \"retired\": true eklenir. TYT'de Geometri resmi olarak Temel Matematik testinin parçasıdır; çalışma planında ayrı ders olarak tutulur.","sources":[{"group":"lgs","title":"MEB: LGS kapsamındaki merkezi sınava ilişkin sıkça sorulan sorular","url":"https://www.meb.gov.tr/lgs-kapsamindaki-merkezi-sinava-iliskin-sikca-sorulan-sorular-yanitlandi/haber/36796/tr"},{"group":"tyt,ayt-say,ayt-ea,ayt-soz","title":"ÖSYM: YKS sınav grubu ve kılavuz","url":"https://www.osym.gov.tr/SinavGrubu/Index/2"}],"subjects":[{"code":"tr","name":"Türkçe","full":"Türkçe","aliases":[]},{"code":"mat","name":"Matematik","full":"Matematik","aliases":["Temel Matematik","Mat"]},{"code":"geo","name":"Geometri","full":"Geometri","aliases":[]},{"code":"fen","name":"Fen Bilimleri","full":"Fen Bilimleri","aliases":["Fen"]},{"code":"fiz","name":"Fizik","full":"Fizik","aliases":[]},{"code":"kim","name":"Kimya","full":"Kimya","aliases":[]},{"code":"bio","name":"Biyoloji","full":"Biyoloji","aliases":[]},{"code":"sos","name":"Sosyal Bilimler","full":"Sosyal Bilimler","aliases":["Sosyal"]},{"code":"edb","name":"Edebiyat","full":"Türk Dili ve Edebiyatı","aliases":["Türk Edebiyatı","Dil ve Anlatım"]},{"code":"tar","name":"Tarih","full":"Tarih","aliases":["Tarih-1","Tarih-2"]},{"code":"cog","name":"Coğrafya","full":"Coğrafya","aliases":["Coğrafya-1","Coğrafya-2"]},{"code":"fel","name":"Felsefe","full":"Felsefe Grubu","aliases":["Psikoloji","Sosyoloji","Mantık"]},{"code":"din","name":"Din Kültürü","full":"Din Kültürü ve Ahlak Bilgisi","aliases":["Din","Din Kültürü ve Ahlak"]},{"code":"ink","name":"İnkılap Tarihi","full":"T.C. İnkılap Tarihi ve Atatürkçülük","aliases":["İnkılap","Atatürkçülük"]},{"code":"ydl","name":"İngilizce","full":"Yabancı Dil","aliases":["Yabancı Dil","İngilizce"]}],"groups":[{"id":"lgs","name":"LGS","subjects":["tr","mat","fen","ink","din","ydl"]},{"id":"tyt","name":"TYT","subjects":["tr","mat","geo","fiz","kim","bio","tar","cog","fel","din"]},{"id":"ayt-say","name":"AYT Sayısal","subjects":["mat","geo","fiz","kim","bio"]},{"id":"ayt-ea","name":"AYT Eşit Ağırlık","subjects":["mat","geo","edb","tar","cog"]},{"id":"ayt-soz","name":"AYT Sözel","subjects":["edb","tar","cog","fel","din"]}]}</script>
+<script src="qrcode.js"></script>
+<script>
+// Biçim, uygulamadaki src/lib/plan.ts ile aynıdır; birini değiştirirsen ötekini de değiştir.
+// #p=<base64url(UTF-8 JSON)>  JSON: [1, başlık, "YYYY-AA-GG", [[ders, dk/hafta, soru/hafta, not?], ...], genel not?]
+(() => {
+  'use strict';
+  const VERSION = 1;
+  const PAGE = 'https://zugalabs.github.io/plan/';
+  const PKG = 'com.euyuksel.sinavsayac';
+  const PLAY = 'https://play.google.com/store/apps/details?id=' + PKG;
+  const SUBJECTS_URL = 'https://euyuksel.github.io/sinav-sayac-web/subjects.json';
+  const L = { title: 60, subjects: 15, name: 30, minutes: 6000, questions: 5000, subjectNote: 80, note: 200 };
+  const $ = (id) => document.getElementById(id);
+
+  // ---- Ders listesi (uygulamayla aynı kaynak; açılamazsa sayfadaki yedek kopya) ----
+  let LIST = JSON.parse($('subjects-fallback').textContent);
+  const norm = (s) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, ' ').trim();
+  const byCode = (c) => LIST.subjects.find((s) => s.code === c);
+  const byName = (n) => { const k = norm(n); return k ? LIST.subjects.find((s) => !s.retired && [s.name, s.full, ...s.aliases].some((x) => norm(x) === k)) : undefined; };
+
+  // ---- base64url + UTF-8 ----
+  const enc = (text) => {
+    const bytes = new TextEncoder().encode(text);
+    let bin = '';
+    bytes.forEach((b) => (bin += String.fromCharCode(b)));
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  };
+  const dec = (s) => {
+    const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+    return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+  };
+
+  const isInt = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
+  const isStr = (v, max, min = 0) => typeof v === 'string' && v.trim().length >= min && v.length <= max;
+  const validDay = (k) => {
+    if (typeof k !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return false;
+    const [y, m, d] = k.split('-').map(Number);
+    const x = new Date(y, m - 1, d);
+    return x.getFullYear() === y && x.getMonth() === m - 1 && x.getDate() === d;
+  };
+
+  function encodePlan(p) {
+    const subjects = p.subjects.map((s) => {
+      const def = byName(s.name);
+      const id = def ? '@' + def.code : s.name.replace(/^@+/, '');
+      return s.note ? [id, s.minutes, s.questions, s.note] : [id, s.minutes, s.questions];
+    });
+    const arr = [VERSION, p.title, p.start, subjects];
+    if (p.note) arr.push(p.note);
+    return enc(JSON.stringify(arr));
+  }
+
+  function decodePlan(data) {
+    try {
+      const a = JSON.parse(dec(data));
+      if (!Array.isArray(a) || a[0] !== 1) return null;
+      const [, title, start, subjects, note] = a;
+      if (!isStr(title, L.title) || !validDay(start) || !Array.isArray(subjects) || subjects.length < 1 || subjects.length > L.subjects) return null;
+      if (note !== undefined && !isStr(note, L.note)) return null;
+      const out = [];
+      for (const s of subjects) {
+        if (!Array.isArray(s)) return null;
+        const [name, minutes, questions, sNote] = s;
+        if (!isStr(name, L.name, 1) || !isInt(minutes, L.minutes) || !isInt(questions, L.questions)) return null;
+        if (sNote !== undefined && !isStr(sNote, L.subjectNote)) return null;
+        const def = name.startsWith('@') ? byCode(name.slice(1)) : null;
+        if (name.startsWith('@') && !def) return null;
+        out.push({ name: def ? def.name : name, minutes, questions, note: sNote || '' });
+      }
+      return { title, start, subjects: out, note: note || '' };
+    } catch {
+      return null;
+    }
+  }
+
+  // ---- Biçimlendirme ----
+  const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const fmtDay = (k) => { const [y, m, d] = k.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+  const fmtMin = (min) => { const h = Math.floor(min / 60), m = min % 60; return h ? (m ? `${h} sa ${m} dk` : `${h} sa`) : `${m} dk`; };
+  const goal = (s) => [s.minutes ? fmtMin(s.minutes) : '', s.questions ? `${s.questions} soru` : ''].filter(Boolean).join(' · ');
+  const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+  function fillSummary(tbody, p) {
+    tbody.replaceChildren();
+    for (const s of p.subjects) {
+      const tr = document.createElement('tr');
+      const a = document.createElement('td'); a.textContent = s.name; a.style.fontWeight = '600';
+      const b = document.createElement('td'); b.textContent = goal(s);
+      const c = document.createElement('td'); c.textContent = s.note || '';
+      tr.append(a, b, c);
+      tbody.append(tr);
+    }
+  }
+
+  // ---- Form ----
+  const rows = $('rows');
+  function addRow(v = {}) {
+    if (rows.children.length >= L.subjects) return;
+    const i = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    const r = document.createElement('div');
+    r.className = 'srow';
+    r.innerHTML =
+      `<div class="c-name"><label for="n${i}">Ders</label><input id="n${i}" class="f-name" maxlength="${L.name}" list="subjects" placeholder="örn. Matematik"></div>` +
+      `<div><label for="h${i}">Saat / hafta</label><input id="h${i}" class="f-hours" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="0"></div>` +
+      `<div><label for="q${i}">Soru / hafta</label><input id="q${i}" class="f-q" type="number" inputmode="numeric" min="0" max="${L.questions}" step="10" placeholder="0"></div>` +
+      `<div class="c-note"><label for="o${i}">Not (isteğe bağlı)</label><input id="o${i}" class="f-note" maxlength="${L.subjectNote}" placeholder="örn. Türev, 2 deneme"></div>` +
+      `<button type="button" class="del" aria-label="Dersi sil" title="Sil">×</button>`;
+    r.querySelector('.f-name').value = v.name || '';
+    r.querySelector('.f-hours').value = v.minutes ? String(Math.round((v.minutes / 60) * 100) / 100) : '';
+    r.querySelector('.f-q').value = v.questions || '';
+    r.querySelector('.f-note').value = v.note || '';
+    r.querySelector('.del').onclick = () => { r.remove(); if (!rows.children.length) addRow(); update(); };
+    rows.append(r);
+    $('add').disabled = rows.children.length >= L.subjects;
+  }
+
+  const dl = document.createElement('datalist');
+  dl.id = 'subjects';
+  document.body.append(dl);
+
+  function renderList() {
+    dl.replaceChildren();
+    LIST.subjects.filter((x) => !x.retired).forEach((x) => { const o = document.createElement('option'); o.value = x.name; if (x.full !== x.name) o.label = x.full; dl.append(o); });
+    $('presets').replaceChildren();
+    for (const g of LIST.groups) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = g.name;
+      b.title = g.subjects.map((c) => (byCode(c) || {}).full).filter(Boolean).join(', ');
+      b.onclick = () => {
+        const have = [...rows.querySelectorAll('.f-name')].map((x) => norm(x.value));
+        [...rows.children].forEach((r) => { if (!r.querySelector('.f-name').value.trim()) r.remove(); });
+        g.subjects.map(byCode).filter((d) => d && !d.retired).forEach((d) => { if (!have.includes(norm(d.name))) addRow({ name: d.name }); });
+        if (!rows.children.length) addRow();
+        update();
+      };
+      $('presets').append(b);
+    }
+    const src = (LIST.sources || []).map((x) => `<a href="${encodeURI(x.url)}" rel="noopener">${x.title.replace(/[<>&]/g, '')}</a>`).join(' · ');
+    $('list-src').innerHTML = `Ders listesi: LGS için MEB, TYT/AYT için ÖSYM. Güncelleme: ${LIST.updatedAt.replace(/[^0-9-]/g, '')}${src ? ' · ' + src : ''}. Listede olmayan bir dersi de yazabilirsin.`;
+  }
+  renderList();
+  // Açılış, güncel liste gelince (en geç 3 sn) yapılır; böylece yeni ders kodlu linkler de çözülür.
+  const listReady = Promise.race([
+    fetch(SUBJECTS_URL, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j && j.format === 1 && Array.isArray(j.subjects) && Array.isArray(j.groups) && j.version >= LIST.version) { LIST = j; renderList(); }
+      })
+      .catch(() => {}),
+    new Promise((r) => setTimeout(r, 3000)),
+  ]);
+
+  function readForm() {
+    const errors = [];
+    const skipped = [];
+    const subjects = [];
+    const seen = new Set();
+    for (const r of rows.children) {
+      const name = r.querySelector('.f-name').value.trim();
+      const hRaw = r.querySelector('.f-hours').value.replace(',', '.');
+      const qRaw = r.querySelector('.f-q').value;
+      const note = r.querySelector('.f-note').value.trim();
+      if (!name && !hRaw && !qRaw && !note) continue;
+      if (!name) { errors.push('Her satıra bir ders adı yaz.'); continue; }
+      const def = byName(name);
+      const key = def ? '@' + def.code : norm(name);
+      if (seen.has(key)) { errors.push(`"${name}" iki kez yazılmış.`); continue; }
+      if (name.startsWith('@')) { errors.push('Ders adı @ ile başlayamaz.'); continue; }
+      seen.add(key);
+      const minutes = Math.round((Number(hRaw) || 0) * 60);
+      const questions = Math.round(Number(qRaw) || 0);
+      if (minutes < 0 || minutes > L.minutes || questions < 0 || questions > L.questions) { errors.push(`${name}: süre en fazla 100 saat, soru en fazla ${L.questions} olabilir.`); continue; }
+      if (!minutes && !questions) { skipped.push(name); continue; }
+      subjects.push({ name, minutes, questions, note });
+    }
+    if (!subjects.length && !errors.length) errors.push(skipped.length ? 'En az bir derse saat ya da soru hedefi gir.' : 'En az bir ders ekle.');
+    const start = $('start').value;
+    if (!validDay(start)) errors.push('Başlangıç gününü seç.');
+    return { errors, skipped, plan: { title: $('title').value.trim(), start, subjects, note: $('note').value.trim() } };
+  }
+
+  // ---- QR ----
+  let current = null;
+  function drawQr(text) {
+    const qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    const n = qr.getModuleCount(), margin = 4, total = n + margin * 2;
+    const cv = $('qr');
+    const scale = Math.max(4, Math.ceil(520 / total));
+    cv.width = cv.height = total * scale;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#000';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect((c + margin) * scale, (r + margin) * scale, scale, scale);
+  }
+
+  function update() {
+    const { errors, skipped, plan } = readForm();
+    $('err').textContent = errors[0] || '';
+    $('skip').textContent = !errors.length && skipped.length ? `Hedefi girilmeyen dersler plana eklenmedi: ${skipped.join(', ')}.` : '';
+    if (errors.length) { $('result').classList.add('hidden'); current = null; return; }
+    const data = encodePlan(plan);
+    const url = `${PAGE}#p=${data}`;
+    current = { url, plan };
+    drawQr(url);
+    $('link').textContent = url;
+    $('r-title').textContent = plan.title || 'Haftalık plan';
+    fillSummary($('r-sum').tBodies[0], plan);
+    $('result').classList.remove('hidden');
+    history.replaceState(null, '', `#p=${data}`);
+  }
+
+  let timer = 0;
+  $('form').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 250); });
+  $('add').onclick = () => { addRow(); rows.lastElementChild.querySelector('.f-name').focus(); };
+  $('copy').onclick = async () => {
+    if (!current) return;
+    try { await navigator.clipboard.writeText(current.url); $('copied').textContent = 'Link kopyalandı.'; }
+    catch { $('copied').textContent = 'Kopyalanamadı; linki elle seç.'; }
+  };
+  $('png').onclick = () => {
+    if (!current) return;
+    const a = document.createElement('a');
+    a.download = (current.plan.title || 'calisma-plani').replace(/[^\p{L}\p{N}]+/gu, '-').toLocaleLowerCase('tr') + '.png';
+    a.href = $('qr').toDataURL('image/png');
+    a.click();
+  };
+  $('print').onclick = () => window.print();
+
+  function loadIntoForm(p) {
+    $('title').value = p.title; $('start').value = p.start; $('note').value = p.note || '';
+    rows.replaceChildren();
+    p.subjects.forEach((s) => addRow(s));
+    update();
+  }
+
+  // ---- Açılış ----
+  if (/[#&]p=/.test(location.hash)) $('tutor').classList.add('hidden');
+  else { addRow(); addRow(); addRow(); }
+  listReady.then(() => {
+  const m = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash);
+  const fromLink = m ? decodePlan(m[1]) : null;
+  $('start').value = todayKey();
+
+  if (fromLink) {
+    // Öğrenci (ya da eğitmen) var olan bir linki açtı: önce özeti göster.
+    $('tutor').classList.add('hidden');
+    $('student').classList.remove('hidden');
+    $('s-title').textContent = fromLink.title || 'Haftalık plan';
+    $('s-meta').textContent = `${fromLink.subjects.length} ders · ${fmtDay(fromLink.start)} başlangıçlı, her hafta yenilenir`;
+    $('s-note').textContent = fromLink.note ? `“${fromLink.note}”` : '';
+    fillSummary($('s-body'), fromLink);
+    const data = m[1];
+    const android = /Android/i.test(navigator.userAgent);
+    $('s-open').href = android
+      ? `intent://plan?p=${data}#Intent;scheme=sinavsayac;package=${PKG};S.browser_fallback_url=${encodeURIComponent(PLAY)};end`
+      : `sinavsayac://plan?p=${data}`;
+    $('s-edit').onclick = (e) => {
+      e.preventDefault();
+      $('student').classList.add('hidden');
+      $('tutor').classList.remove('hidden');
+      loadIntoForm(fromLink);
+      window.scrollTo(0, 0);
+    };
+  } else {
+    $('tutor').classList.remove('hidden');
+    if (m) $('err').textContent = 'Linkteki plan okunamadı. Yeni bir plan hazırlayabilirsin.';
+    if (!rows.children.length) { addRow(); addRow(); addRow(); }
+  }
+  });
+})();
+</script>
+</body>
+</html>
