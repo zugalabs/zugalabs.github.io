@@ -106,7 +106,7 @@ T = {
     "heroTitle": {"tr": "Gündelik işler için sade, sakin uygulamalar.",
                   "de": "Schlichte, ruhige Apps für den Alltag.",
                   "en": "Simple, calm apps for everyday life."},
-    "heroLead": {"tr": "Sınav hazırlığından vize hesabına, vatandaşlık başvurusundan evde bakıma: Zuga Labs, Türkiye'de ve Almanya'da yaşayanların karşılaştığı küçük ama önemli işler için uygulamalar yapar.",
+    "heroLead": {"tr": "Sınav hazırlığından vize hesabına, vatandaşlık başvurusundan evde bakıma: Zuga Labs, Türkiye'de ve Almanya'da yaşayanların karşılaştığı küçük ama önemli işler için uygulamalar geliştirir.",
                  "de": "Von der Prüfungsvorbereitung bis zur Schengen-Rechnung, von der Einbürgerung bis zur Pflege zu Hause: Zuga Labs baut Apps für kleine, aber wichtige Aufgaben im Leben in Deutschland und der Türkei.",
                  "en": "From exam prep to Schengen day counting, from citizenship applications to caring for family at home: Zuga Labs builds apps for the small but important tasks of life in Germany and Türkiye."},
     "heroCta": {"tr": "Uygulamaları gör", "de": "Apps ansehen", "en": "See the apps"},
