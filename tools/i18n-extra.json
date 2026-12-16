@@ -10,10 +10,26 @@
     "pl": "Zuga Labs tworzy proste aplikacje na Androida, które ułatwiają codzienne życie w Niemczech, Turcji i Meksyku.",
     "it": "Zuga Labs sviluppa app Android semplici che rendono più facile la vita di tutti i giorni in Germania, Turchia e Messico."
   },
-  "navApps": {"pt": "Apps", "pl": "Aplikacje", "it": "App"},
-  "navAbout": {"pt": "Sobre", "pl": "O nas", "it": "Chi siamo"},
-  "navContact": {"pt": "Contato", "pl": "Kontakt", "it": "Contatti"},
-  "heroKicker": {"pt": "Estúdio independente de apps", "pl": "Niezależne studio aplikacji", "it": "Studio indipendente di app"},
+  "navApps": {
+    "pt": "Apps",
+    "pl": "Aplikacje",
+    "it": "App"
+  },
+  "navAbout": {
+    "pt": "Sobre",
+    "pl": "O nas",
+    "it": "Chi siamo"
+  },
+  "navContact": {
+    "pt": "Contato",
+    "pl": "Kontakt",
+    "it": "Contatti"
+  },
+  "heroKicker": {
+    "pt": "Estúdio independente de apps",
+    "pl": "Niezależne studio aplikacji",
+    "it": "Studio indipendente di app"
+  },
   "heroTitle": {
     "pt": "Apps simples e tranquilos para o dia a dia.",
     "pl": "Proste, spokojne aplikacje na co dzień.",
@@ -24,47 +40,91 @@
     "pl": "Od przygotowań do egzaminów po liczenie dni w strefie Schengen, od wniosku o obywatelstwo po opiekę nad bliskimi w domu: Zuga Labs tworzy aplikacje do małych, ale ważnych spraw codziennego życia.",
     "it": "Dalla preparazione agli esami al conteggio dei giorni Schengen, dalla domanda di cittadinanza all'assistenza ai familiari a casa: Zuga Labs sviluppa app per le piccole ma importanti faccende di ogni giorno."
   },
-  "heroCta": {"pt": "Ver os apps", "pl": "Zobacz aplikacje", "it": "Scopri le app"},
-  "heroPlay": {"pt": "No Google Play", "pl": "W Google Play", "it": "Su Google Play"},
-  "p1t": {"pt": "Sem cadastro", "pl": "Bez konta", "it": "Nessun account"},
+  "heroCta": {
+    "pt": "Ver os apps",
+    "pl": "Zobacz aplikacje",
+    "it": "Scopri le app"
+  },
+  "heroPlay": {
+    "pt": "No Google Play",
+    "pl": "W Google Play",
+    "it": "Su Google Play"
+  },
+  "p1t": {
+    "pt": "Sem cadastro",
+    "pl": "Bez konta",
+    "it": "Nessun account"
+  },
   "p1d": {
     "pt": "Instale e use. Sem cadastro e sem login.",
     "pl": "Zainstaluj i korzystaj. Bez rejestracji i logowania.",
     "it": "Installa e inizia. Niente registrazione, niente login."
   },
-  "p2t": {"pt": "Seus dados ficam no celular", "pl": "Dane zostają w telefonie", "it": "I tuoi dati restano sul telefono"},
+  "p2t": {
+    "pt": "Seus dados ficam no celular",
+    "pl": "Dane zostają w telefonie",
+    "it": "I tuoi dati restano sul telefono"
+  },
   "p2d": {
     "pt": "Nossos apps não têm servidor. O que você registra fica no seu aparelho.",
     "pl": "Nasze aplikacje nie mają serwera. To, co wpisujesz, zostaje na twoim urządzeniu.",
     "it": "Le nostre app non hanno server. Ciò che inserisci resta sul tuo dispositivo."
   },
-  "p3t": {"pt": "No seu idioma", "pl": "W twoim języku", "it": "Nella tua lingua"},
+  "p3t": {
+    "pt": "No seu idioma",
+    "pl": "W twoim języku",
+    "it": "Nella tua lingua"
+  },
   "p3d": {
     "pt": "Alemão, turco, espanhol e, quando ajuda, também inglês, árabe, ucraniano e russo.",
     "pl": "Niemiecki, turecki, hiszpański, a tam, gdzie to pomaga, także angielski, arabski, ukraiński i rosyjski.",
     "it": "Tedesco, turco, spagnolo e, dove serve, anche inglese, arabo, ucraino e russo."
   },
-  "appsTitle": {"pt": "Apps", "pl": "Aplikacje", "it": "App"},
+  "appsTitle": {
+    "pt": "Apps",
+    "pl": "Aplikacje",
+    "it": "App"
+  },
   "appsLead": {
     "pt": "Todos para Android, em breve no Google Play.",
     "pl": "Wszystkie na Androida, wkrótce w Google Play.",
     "it": "Tutte per Android, presto su Google Play."
   },
-  "play": {"pt": "Google Play", "pl": "Google Play", "it": "Google Play"},
-  "soon": {"pt": "Em breve", "pl": "Wkrótce", "it": "Prossimamente"},
-  "privacy": {"pt": "Privacidade", "pl": "Prywatność", "it": "Privacy"},
+  "play": {
+    "pt": "Google Play",
+    "pl": "Google Play",
+    "it": "Google Play"
+  },
+  "soon": {
+    "pt": "Em breve",
+    "pl": "Wkrótce",
+    "it": "Prossimamente"
+  },
+  "privacy": {
+    "pt": "Privacidade",
+    "pl": "Prywatność",
+    "it": "Privacy"
+  },
   "privacyInApp": {
     "pt": "Política de privacidade no app",
     "pl": "Polityka prywatności w aplikacji",
     "it": "Informativa privacy nell'app"
   },
-  "aboutTitle": {"pt": "Sobre", "pl": "O nas", "it": "Chi siamo"},
+  "aboutTitle": {
+    "pt": "Sobre",
+    "pl": "O nas",
+    "it": "Chi siamo"
+  },
   "aboutText": {
     "pt": "A Zuga Labs é o estúdio independente de um desenvolvedor que mora na Alemanha. Cada app foi pensado para fazer bem uma única coisa. Os anúncios são discretos e, se quiser, você os remove com uma compra única.",
     "pl": "Zuga Labs to niezależne studio aplikacji programisty mieszkającego w Niemczech. Każda aplikacja ma dobrze robić jedną rzecz. Reklamy są dyskretne, a kto chce, usuwa je jednorazowym zakupem.",
     "it": "Zuga Labs è lo studio indipendente di uno sviluppatore che vive in Germania. Ogni app è pensata per fare bene una sola cosa. La pubblicità è discreta e, se vuoi, la togli con un acquisto una tantum."
   },
-  "contactTitle": {"pt": "Contato", "pl": "Kontakt", "it": "Contatti"},
+  "contactTitle": {
+    "pt": "Contato",
+    "pl": "Kontakt",
+    "it": "Contatti"
+  },
   "contactText": {
     "pt": "Encontrou um erro ou tem uma ideia? Escreva para nós, lemos todas as mensagens.",
     "pl": "Znalazłeś błąd albo masz pomysł? Napisz do nas, czytamy każdą wiadomość.",
@@ -75,45 +135,81 @@
     "pl": "Strona dewelopera w Google Play",
     "it": "Pagina sviluppatore su Google Play"
   },
-  "footImpressum": {"pt": "Aviso legal (Impressum)", "pl": "Nota prawna (Impressum)", "it": "Note legali (Impressum)"},
-  "footPrivacy": {"pt": "Privacidade", "pl": "Prywatność", "it": "Privacy"},
-  "tag-sinav-sayac": {"pt": "Contagem regressiva para provas", "pl": "Odliczanie do egzaminu", "it": "Conto alla rovescia per gli esami"},
-  "desc-sinav-sayac": {
-    "pt": "Contagem regressiva para provas alemãs (Abitur, ZP10/MSA, IHK, medicina M1/M2), a Matura e o MedAT da Áustria, exames de idioma como Goethe, telc e DTZ, e provas turcas como YKS e LGS. Com widget e timer pomodoro para estudar.",
-    "pl": "Odliczanie do niemieckich egzaminów (Abitur, ZP10/MSA, IHK, medycyna M1/M2), austriackiej matury i MedAT, egzaminów językowych takich jak Goethe, telc i DTZ oraz tureckich egzaminów YKS i LGS. Z widżetem i minutnikiem pomodoro do nauki.",
-    "it": "Conto alla rovescia per gli esami tedeschi (Abitur, ZP10/MSA, IHK, medicina M1/M2), la Matura e il MedAT austriaci, esami di lingua come Goethe, telc e DTZ ed esami turchi come YKS e LGS. Con widget e timer pomodoro per lo studio."
+  "footImpressum": {
+    "pt": "Aviso legal (Impressum)",
+    "pl": "Nota prawna (Impressum)",
+    "it": "Note legali (Impressum)"
   },
-  "tag-ucleme": {"pt": "Desafios diários", "pl": "Codzienne łamigłówki", "it": "Giochi quotidiani"},
+  "footPrivacy": {
+    "pt": "Privacidade",
+    "pl": "Prywatność",
+    "it": "Privacy"
+  },
+  "tag-sinav-sayac": {
+    "pt": "Contagem regressiva para provas",
+    "pl": "Odliczanie do egzaminu",
+    "it": "Conto alla rovescia per gli esami"
+  },
+  "desc-sinav-sayac": {
+    "pt": "Contagem regressiva para provas alemãs (Abitur, ZP10/MSA, IHK, medicina M1/M2), a Matura e o MedAT da Áustria, a matura e o exame do 8º ano da Polônia, a maturità da Itália, exames de idioma como Goethe, telc e DTZ, e provas turcas como YKS e LGS. Com widget e timer pomodoro para estudar.",
+    "pl": "Odliczanie do niemieckich egzaminów (Abitur, ZP10/MSA, IHK, medycyna M1/M2), austriackiej matury i MedAT, polskiej matury i egzaminu ósmoklasisty, włoskiej maturità, egzaminów językowych takich jak Goethe, telc i DTZ oraz tureckich egzaminów YKS i LGS. Z widżetem i minutnikiem pomodoro do nauki.",
+    "it": "Conto alla rovescia per gli esami tedeschi (Abitur, ZP10/MSA, IHK, medicina M1/M2), la Matura e il MedAT austriaci, la matura e l'esame di terza media polacchi, la maturità italiana, esami di lingua come Goethe, telc e DTZ ed esami turchi come YKS e LGS. Con widget e timer pomodoro per lo studio."
+  },
+  "tag-ucleme": {
+    "pt": "Desafios diários",
+    "pl": "Codzienne łamigłówki",
+    "it": "Giochi quotidiani"
+  },
   "desc-ucleme": {
     "pt": "Três jogos de palavras em turco todos os dias: adivinhe a palavra, encontre os grupos, decifre o provérbio.",
     "pl": "Codziennie trzy tureckie łamigłówki słowne: odgadnij słowo, znajdź grupy, rozszyfruj przysłowie.",
     "it": "Tre giochi di parole in turco ogni giorno: indovina la parola, trova i gruppi, decifra il proverbio."
   },
-  "tag-vize-sayac": {"pt": "Schengen 90/180", "pl": "Schengen 90/180", "it": "Schengen 90/180"},
+  "tag-vize-sayac": {
+    "pt": "Schengen 90/180",
+    "pl": "Schengen 90/180",
+    "it": "Schengen 90/180"
+  },
   "desc-vize-sayac": {
     "pt": "Calcula quantos dias você ainda tem no Espaço Schengen, sua data limite de saída e se uma viagem planejada cumpre a regra 90/180.",
     "pl": "Oblicza, ile dni w strefie Schengen ci zostało, najpóźniejszą datę wyjazdu i czy planowana podróż mieści się w zasadzie 90/180.",
     "it": "Calcola quanti giorni Schengen ti restano, la data ultima di uscita e se un viaggio in programma rispetta la regola 90/180."
   },
-  "tag-mi-jornada": {"pt": "México · jornada de trabalho", "pl": "Meksyk · czas pracy", "it": "Messico · orario di lavoro"},
+  "tag-mi-jornada": {
+    "pt": "México · jornada de trabalho",
+    "pl": "Meksyk · czas pracy",
+    "it": "Messico · orario di lavoro"
+  },
   "desc-mi-jornada": {
     "pt": "Registro de entrada e saída para quem trabalha no México. Calcula horas extras e quanto você deve receber por elas, conforme a jornada legal, que cai de 48 para 40 horas semanais até 2030.",
     "pl": "Rejestracja wejść i wyjść dla pracujących w Meksyku. Liczy nadgodziny i należne za nie wynagrodzenie według ustawowego tygodnia pracy, który do 2030 roku skraca się z 48 do 40 godzin.",
     "it": "Registro di entrata e uscita per chi lavora in Messico. Calcola gli straordinari e quanto ti spetta secondo l'orario legale, che scende da 48 a 40 ore settimanali entro il 2030."
   },
-  "tag-einbuergerung-begleiter": {"pt": "Naturalização", "pl": "Naturalizacja", "it": "Cittadinanza"},
+  "tag-einbuergerung-begleiter": {
+    "pt": "Naturalização",
+    "pl": "Naturalizacja",
+    "it": "Cittadinanza"
+  },
   "desc-einbuergerung-begleiter": {
     "pt": "Veja se você pode obter a cidadania alemã, reúna os documentos, acompanhe cada etapa e receba lembretes do visto de residência e do passaporte.",
     "pl": "Sprawdź, czy możesz uzyskać niemieckie obywatelstwo, zbierz dokumenty, śledź każdy krok i otrzymuj przypomnienia o karcie pobytu i paszporcie.",
     "it": "Verifica se puoi ottenere la cittadinanza tedesca, raccogli i documenti, segui ogni passaggio e ricevi promemoria per permesso di soggiorno e passaporto."
   },
-  "tag-pflege-begleiter": {"pt": "Cuidado em casa", "pl": "Opieka w domu", "it": "Assistenza a casa"},
+  "tag-pflege-begleiter": {
+    "pt": "Cuidado em casa",
+    "pl": "Opieka w domu",
+    "it": "Assistenza a casa"
+  },
   "desc-pflege-begleiter": {
     "pt": "Para quem cuida de um familiar na Alemanha: estime o grau de dependência, mantenha um diário de cuidados para a avaliação e acompanhe o auxílio de alívio.",
     "pl": "Dla osób opiekujących się bliskimi w Niemczech: oszacuj stopień opieki, prowadź dziennik opieki na potrzeby oceny i pilnuj świadczenia odciążającego.",
     "it": "Per chi assiste un familiare in Germania: stima il grado di assistenza, tieni un diario di cura per la valutazione e tieni d'occhio il contributo di sollievo."
   },
-  "tag-homeoffice-tage": {"pt": "Home office e impostos", "pl": "Home office i podatki", "it": "Smart working e tasse"},
+  "tag-homeoffice-tage": {
+    "pt": "Home office e impostos",
+    "pl": "Home office i podatki",
+    "it": "Smart working e tasse"
+  },
   "desc-homeoffice-tage": {
     "pt": "Marque os dias no escritório e em casa e veja somarem as deduções alemãs de home office e de deslocamento ao trabalho.",
     "pl": "Zaznaczaj dni w biurze i w domu, a zobaczysz, jak rosną niemieckie ulgi podatkowe za pracę zdalną i dojazdy do pracy.",
