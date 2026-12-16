@@ -159,7 +159,7 @@ ol.steps{padding-left:1.2em;margin:.4rem 0 0}
 
   // ---- Ders listesi (uygulamayla aynı kaynak; açılamazsa sayfadaki yedek kopya) ----
   let LIST = JSON.parse($('subjects-fallback').textContent);
-  const norm = (s) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, ' ').trim();
+  const norm = (s) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/ł/g, 'l').replace(/ß/g, 'ss').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[^a-z0-9\u0370-\u03ff\u0400-\u04ff\u0600-\u06ff]+/g, ' ').trim(); // app: src/data/subjects.ts normalizeSubject ile aynı
   const byCode = (c) => LIST.subjects.find((s) => s.code === c);
   const byName = (n) => { const k = norm(n); return k ? LIST.subjects.find((s) => !s.retired && [s.name, s.full, ...s.aliases].some((x) => norm(x) === k)) : undefined; };
 
