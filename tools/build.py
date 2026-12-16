@@ -2,8 +2,8 @@
 """Zuga Labs ana sayfasını (index.html) üretir.
 
 Metinler ve uygulama listesi bu dosyada; düzenleyip `python3 tools/build.py`
-çalıştırın. Sayfa Türkçe olarak statik üretilir; DE/EN/AR/UK çevirileri sayfadaki
-küçük bir betikle uygulanır (?lang=de, ?lang=ar … ya da dil düğmeleri). Arapçada sayfa sağdan sola döner.
+çalıştırın. Sayfa Türkçe olarak statik üretilir; diğer dillerin çevirileri sayfadaki
+küçük bir betikle uygulanır (?lang=de, ?lang=ar … ya da dil menüsü). PT/PL/IT metinleri tools/i18n-extra.json'da. Arapçada sayfa sağdan sola döner.
 """
 import html
 import json
@@ -162,6 +162,20 @@ for a in APPS:
     T[f"tag-{a['id']}"] = a["tag"]
     T[f"desc-{a['id']}"] = a["desc"]
 
+# Portekizce, Lehçe ve İtalyanca metinler ayrı dosyada (tools/i18n-extra.json).
+_extra = json.loads((ROOT / "tools" / "i18n-extra.json").read_text(encoding="utf-8"))
+for _k, _v in _extra.items():
+    if not _k.startswith("_") and _k in T:
+        T[_k].update(_v)
+
+# Dil menüsü: kod, kendi dilindeki adı. Sıra menüdeki sıradır.
+LANGS = [
+    ("tr", "Türkçe"), ("de", "Deutsch"), ("en", "English"), ("es", "Español"),
+    ("pt", "Português"), ("it", "Italiano"), ("pl", "Polski"),
+    ("uk", "Українська"), ("ar", "العربية"),
+]
+LANG_CODES = [c for c, _ in LANGS]
+
 
 def t(key, tag="span", attrs=""):
     return f'<{tag} data-i18n="{key}"{attrs}>{html.escape(T[key]["tr"])}</{tag}>'
@@ -214,6 +228,10 @@ play_hero = (f'<a class="btn btn-ghost" href="{PLAY_DEV}" rel="noopener">{PLAY_S
 play_contact = (f'<a class="btn btn-ghost" href="{PLAY_DEV}" rel="noopener">{PLAY_SVG}{t("contactPlay")}</a>'
                 if PLAY_DEV_LIVE else "")
 
+lang_items = "\n        ".join(
+    f'<li role="option" tabindex="-1" data-lang="{c}" lang="{c}">{n}</li>'
+    for c, n in LANGS)
+
 PAGE = f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -237,8 +255,15 @@ PAGE = f"""<!DOCTYPE html>
       <a href="#about">{t("navAbout")}</a>
       <a href="#contact">{t("navContact")}</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="tr">TR</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="ar">AR</button><button type="button" data-lang="uk">UK</button>
+    <div class="lang" id="lang">
+      <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-list" aria-label="Language / Dil / Sprache">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+        <span id="lang-cur">Türkçe</span>
+        <svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="lang-list" id="lang-list" role="listbox" aria-label="Language" hidden>
+        {lang_items}
+      </ul>
     </div>
   </div>
 </header>
@@ -311,24 +336,50 @@ PAGE = f"""<!DOCTYPE html>
 
 <script>
 const T = {json.dumps(T, ensure_ascii=False)};
+const LANGS = {json.dumps(dict(LANGS), ensure_ascii=False)};
+const codes = Object.keys(LANGS);
+const btn = document.getElementById('lang-btn'), list = document.getElementById('lang-list');
 function setLang(l) {{
-  if (!['tr','de','en','es','ar','uk'].includes(l)) l = 'tr';
+  if (!codes.includes(l)) l = 'tr';
   document.documentElement.lang = l;
   document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el => {{
     const v = T[el.dataset.i18n]; if (v) el.textContent = v[l] || v.en || v.tr;
   }});
-  document.querySelector('meta[name=description]').content = T.metaDesc[l];
-  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.querySelector('meta[name=description]').content = T.metaDesc[l] || T.metaDesc.en;
+  document.getElementById('lang-cur').textContent = LANGS[l];
+  list.querySelectorAll('[data-lang]').forEach(o => o.setAttribute('aria-selected', o.dataset.lang === l));
   try {{ localStorage.setItem('lang', l); }} catch (e) {{}}
 }}
-document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {{
-  setLang(b.dataset.lang);
-  const u = new URL(location); u.searchParams.set('lang', b.dataset.lang); history.replaceState(null, '', u);
-}}));
+function openList(open) {{
+  list.hidden = !open; btn.setAttribute('aria-expanded', open);
+  if (open) (list.querySelector('[aria-selected=true]') || list.firstElementChild).focus();
+}}
+function pick(o) {{
+  setLang(o.dataset.lang); openList(false); btn.focus();
+  const u = new URL(location); u.searchParams.set('lang', o.dataset.lang); history.replaceState(null, '', u);
+}}
+btn.addEventListener('click', e => {{ e.stopPropagation(); openList(list.hidden); }});
+list.addEventListener('click', e => {{ const o = e.target.closest('[data-lang]'); if (o) pick(o); }});
+list.addEventListener('keydown', e => {{
+  const items = [...list.children], i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') {{ e.preventDefault(); items[(i + 1) % items.length].focus(); }}
+  else if (e.key === 'ArrowUp') {{ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }}
+  else if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); if (i >= 0) pick(items[i]); }}
+  else if (e.key === 'Escape' || e.key === 'Tab') {{ openList(false); if (e.key === 'Escape') btn.focus(); }}
+}});
+document.addEventListener('click', e => {{ if (!list.hidden && !e.target.closest('#lang')) openList(false); }});
+// Telefon/tarayıcı dili: tercih sırasına göre desteklenen ilk dil (pt-BR → pt); ru → de; yoksa en.
+function deviceLang() {{
+  for (const n of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])) {{
+    const c = n.toLowerCase().slice(0, 2);
+    if (codes.includes(c)) return c;
+    if (c === 'ru') return 'de';
+  }}
+  return 'en';
+}}
 let saved = null; try {{ saved = localStorage.getItem('lang'); }} catch (e) {{}}
-const nav = (navigator.language || '').slice(0, 2);
-setLang(new URLSearchParams(location.search).get('lang') || saved || (['de','en','tr','es','ar','uk'].includes(nav) ? nav : (nav === 'ru' ? 'de' : 'en')));
+setLang(new URLSearchParams(location.search).get('lang') || saved || deviceLang());
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
