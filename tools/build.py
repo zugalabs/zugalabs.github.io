@@ -22,15 +22,15 @@ CONTACT_EMAIL = "zugalabs@gmail.com"
 APPS = [
     {
         "id": "sinav-sayac", "name": "Sınava Kaç Gün", "pkg": "com.euyuksel.sinavsayac", "live": False,
-        "langs": "TR · DE · EN · AR · UK", "privacy": "https://euyuksel.github.io/sinav-sayac-web/gizlilik.html",
+        "langs": "TR · DE · EN · AR · UK · PL · IT", "privacy": "https://euyuksel.github.io/sinav-sayac-web/gizlilik.html",
         "tag": {"tr": "Sınav geri sayımı", "de": "Prüfungs-Countdown", "en": "Exam countdown",
                 "ar": "عدّ تنازلي للامتحان", "uk": "Відлік до іспиту", "es": "Cuenta regresiva de exámenes"},
         "desc": {
-            "tr": "YKS, LGS, KPSS; Almanya'da Abitur, ZP10/MSA, IHK, Tıp M1/M2; Avusturya'da Matura ve MedAT; Goethe, telc, DTZ gibi dil sınavları için geri sayım, ana ekran widget'ı ve pomodoro çalışma zamanlayıcısı.",
-            "de": "Countdown für Abitur, ZP10/MSA, IHK, Medizin M1/M2, die österreichische Matura und MedAT sowie Sprachprüfungen wie Goethe, telc und DTZ, außerdem für türkische Prüfungen wie YKS und LGS. Mit Widget und Pomodoro-Lerntimer.",
-            "en": "Countdown for German exams (Abitur, ZP10/MSA, IHK, medicine M1/M2), the Austrian Matura and MedAT, language exams such as Goethe, telc and DTZ, and Turkish exams such as YKS and LGS. With a widget and a pomodoro study timer.",
-            "ar": "عدّ تنازلي لامتحانات اللغة مثل Goethe وtelc وDTZ، ولامتحانات ألمانيا (Abitur وZP10/MSA وIHK والطب M1/M2) والنمسا (Matura وMedAT) وتركيا (YKS وLGS)، مع أداة للشاشة الرئيسية ومؤقّت بومودورو للدراسة.",
-            "uk": "Відлік до мовних іспитів Goethe, telc і DTZ, німецьких іспитів (Abitur, ZP10/MSA, IHK, медицина M1/M2), австрійських (Matura, MedAT) і турецьких (YKS, LGS). З віджетом і таймером помодоро для навчання.", "es": "Cuenta regresiva para exámenes alemanes (Abitur, ZP10/MSA, IHK, medicina M1/M2), exámenes de idioma como Goethe, telc y DTZ, y exámenes turcos como YKS y LGS. Con widget y temporizador pomodoro para estudiar.",
+            "tr": "YKS, LGS, KPSS; Almanya'da Abitur, ZP10/MSA, IHK, Tıp M1/M2; Avusturya'da Matura ve MedAT; Polonya'da matura ve egzamin ósmoklasisty; İtalya'da maturità; Ukrayna'da NMT; Mısır'da Thanaweya Amma; Cezayir ve Fas'ta bakalorya; Goethe, telc, DTZ gibi dil sınavları için geri sayım, ana ekran widget'ı ve pomodoro çalışma zamanlayıcısı.",
+            "de": "Countdown für Abitur, ZP10/MSA, IHK, Medizin M1/M2, die österreichische Matura und MedAT, die polnische Matura, die italienische Maturità, das ukrainische NMT, Thanaweya Amma (Ägypten), das Bac in Algerien und Marokko sowie Sprachprüfungen wie Goethe, telc und DTZ, außerdem für türkische Prüfungen wie YKS und LGS. Mit Widget und Pomodoro-Lerntimer.",
+            "en": "Countdown for German exams (Abitur, ZP10/MSA, IHK, medicine M1/M2), the Austrian Matura and MedAT, the Polish matura, the Italian maturità, Ukraine’s NMT, Egypt’s Thanaweya Amma, the Algerian and Moroccan bac, language exams such as Goethe, telc and DTZ, and Turkish exams such as YKS and LGS. With a widget and a pomodoro study timer.",
+            "ar": "عدّ تنازلي لامتحانات اللغة مثل Goethe وtelc وDTZ، ولامتحانات ألمانيا (Abitur وZP10/MSA وIHK والطب M1/M2) والنمسا (Matura وMedAT) وبولندا (Matura) وإيطاليا (Maturità) وأوكرانيا (НМТ) وتركيا (YKS وLGS)، والثانوية العامة في مصر، والبكالوريا في الجزائر والمغرب، مع أداة للشاشة الرئيسية ومؤقّت بومودورو للدراسة.",
+            "uk": "Відлік до мовних іспитів Goethe, telc і DTZ, німецьких іспитів (Abitur, ZP10/MSA, IHK, медицина M1/M2), австрійських (Matura, MedAT), польських (matura), італійських (maturità), українського НМТ, єгипетських, алжирських і марокканських випускних іспитів і турецьких (YKS, LGS). З віджетом і таймером помодоро для навчання.", "es": "Cuenta regresiva para exámenes alemanes (Abitur, ZP10/MSA, IHK, medicina M1/M2), la Matura austriaca, la matura polaca, la maturità italiana, el NMT ucraniano, el Thanaweya Amma egipcio, el bac de Argelia y Marruecos, exámenes de idioma como Goethe, telc y DTZ, y exámenes turcos como YKS y LGS. Con widget y temporizador pomodoro para estudiar.",
         },
     },
     {
