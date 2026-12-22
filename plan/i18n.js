@@ -1,4 +1,4 @@
-// Plan sayfasının metinleri (7 dil) ve ülkeye göre varsayılan ders listeleri.
+// Plan sayfasının metinleri (8 dil) ve ülkeye göre varsayılan ders listeleri.
 // Uygulamadaki yollar (Ayarlar → …) src/i18n*.ts içindeki tutorHowTo ile aynı olmalı.
 // Ülke ders listeleri: uygulamadaki src/lib/state.ts SUBJECTS_BY_COUNTRY ile aynı.
 window.PLAN_I18N = (() => {
@@ -16,11 +16,16 @@ window.PLAN_I18N = (() => {
     DZ: ['الرياضيات', 'اللغة العربية', 'الفيزياء', 'العلوم الطبيعية', 'الفلسفة', 'التاريخ والجغرافيا', 'اللغة الفرنسية', 'اللغة الإنجليزية', 'العلوم الإسلامية'],
     MA: ['الرياضيات', 'الفيزياء والكيمياء', 'علوم الحياة والأرض', 'الفلسفة', 'اللغة العربية', 'اللغة الفرنسية', 'اللغة الإنجليزية', 'التربية الإسلامية', 'الاجتماعيات'],
   };
-  const LANGS = { tr: 'Türkçe', de: 'Deutsch', en: 'English', ar: 'العربية', uk: 'Українська', pl: 'Polski', it: 'Italiano' };
-  const PRIVACY = {
-    tr: 'gizlilik.html', de: 'datenschutz.html', en: 'privacy.html', ar: 'privacy-ar.html', uk: 'privacy-uk.html', pl: 'privacy-pl.html', it: 'privacy-it.html',
+  // Fransızca arayüzde Cezayir ve Fas dersleri Fransızca (uygulamada src/data/french.ts ile aynı)
+  const SUBJECTS_FR = {
+    DZ: ['Mathématiques', 'Arabe', 'Physique', 'Sciences naturelles', 'Philosophie', 'Histoire-géographie', 'Français', 'Anglais', 'Sciences islamiques'],
+    MA: ['Mathématiques', 'Physique-chimie', 'SVT', 'Philosophie', 'Arabe', 'Français', 'Anglais', 'Éducation islamique', 'Histoire-géographie'],
   };
-  const DEFAULT_COUNTRY = { tr: 'TR', de: 'DE', en: 'DE', ar: 'EG', uk: 'UA', pl: 'PL', it: 'IT' };
+  const LANGS = { tr: 'Türkçe', de: 'Deutsch', en: 'English', ar: 'العربية', uk: 'Українська', pl: 'Polski', it: 'Italiano', fr: 'Français' };
+  const PRIVACY = {
+    tr: 'gizlilik.html', de: 'datenschutz.html', en: 'privacy.html', ar: 'privacy-ar.html', uk: 'privacy-uk.html', pl: 'privacy-pl.html', it: 'privacy-it.html', fr: 'privacy-fr.html',
+  };
+  const DEFAULT_COUNTRY = { tr: 'TR', de: 'DE', en: 'DE', ar: 'EG', uk: 'UA', pl: 'PL', it: 'IT', fr: 'DZ' };
 
   const S = {
     tr: {
@@ -276,6 +281,42 @@ window.PLAN_I18N = (() => {
       ownList: 'Puoi scrivere anche qualsiasi altra materia.',
       h: 'h', m: 'min', q: (n) => `${n} esercizi`,
     },
+    fr: {
+      app: 'Compte à rebours Examens',
+      docTitle: 'Créer un plan de révision hebdomadaire pour un élève ou un groupe · Compte à rebours Examens',
+      desc: 'Crée un plan de révision hebdomadaire pour ton élève ou ton groupe et partage-le par code QR ou par lien. Pas de compte, pas de serveur : le plan est dans le code QR.',
+      stH1: 'Ton plan de révision est prêt',
+      stLead: 'Ton prof t’a préparé un plan hebdomadaire. Ajoute-le dans l’appli <strong>Compte à rebours Examens</strong> pour voir tes progrès matière par matière.',
+      stOpen: 'Ouvrir dans l’appli', stGet: 'Télécharger l’appli',
+      stHelp: 'Ça ne s’ouvre pas ? Dans l’appli, va dans <em>Réglages → Plan de révision → Ajouter un plan par QR</em> et colle le lien de cette page. Le plan reste uniquement sur ton téléphone ; rien n’est envoyé à ton prof.',
+      stEdit: 'Tu es prof ? Modifier ce plan',
+      tuH1: 'Crée un plan hebdomadaire pour ton élève ou ton groupe',
+      tuLead: 'Indique pour chaque matière un objectif hebdomadaire de temps et de questions : tu obtiens un code QR et un lien. Chaque élève scanne le code avec l’appli <strong>Compte à rebours Examens</strong> et suit ses progrès sur son propre téléphone. Pas de compte ni d’inscription : tout le plan est dans le code QR et n’est envoyé nulle part.',
+      country: 'Pays', lang: 'Langue',
+      fTitle: 'Nom du plan <span class="muted">(facultatif)</span>', fTitlePh: 'ex. Bac · Semaine 2',
+      fStart: 'Premier jour',
+      fRepeat: 'Le plan se répète tous les 7 jours à partir de ce jour. Pour une semaine différente, crée simplement un nouveau code QR.',
+      fQuick: 'Ajout rapide', fAdd: '+ Ajouter une matière',
+      fNote: 'Note générale <span class="muted">(facultatif)</span>', fNotePh: 'ex. Au moins 20 minutes de maths chaque jour.',
+      warn: 'Il peut y avoir des mineurs parmi tes élèves. N’indique dans le plan aucune coordonnée ni information personnelle, comme un numéro de téléphone, une adresse ou un réseau social.',
+      subj: 'Matière', subjPh: 'ex. Mathématiques', hours: 'Heures / semaine', qs: 'Questions / semaine', note: 'Note (facultatif)', notePh: 'ex. Dérivées, 2 examens blancs', del: 'Supprimer la matière',
+      rQr: 'Code QR', rWhat: 'Que font les élèves ?',
+      rSteps: '<li>Ouvrir l’appli <em>Compte à rebours Examens</em>.</li><li>Toucher <em>Réglages → Plan de révision → Ajouter un plan par QR</em>.</li><li>Scanner ce code et toucher <em>Enregistrer le plan</em>.</li>',
+      rGroup: '💡 <strong>Envoyer le plan à un groupe :</strong> envoie le lien ou l’image du QR une seule fois dans le groupe WhatsApp. Chaque élève ajoute le plan sur son téléphone et suit ses propres progrès.',
+      rRemote: 'À distance ? Envoie le lien ou l’image du QR téléchargée par WhatsApp ou par e-mail. L’élève ouvre le lien sur son téléphone, ou enregistre l’image et touche dans l’appli <em>Choisir le QR dans la galerie</em>.',
+      copy: 'Copier le lien', png: 'Télécharger le QR', print: 'Imprimer',
+      tip: 'Astuce : l’adresse de cette page contient le plan. Ajoute-la à tes favoris pour le rouvrir et le modifier plus tard.',
+      privacy: 'Confidentialité',
+      errName: 'Écris une matière sur chaque ligne.', errDup: (n) => `« ${n} » apparaît deux fois.`, errAt: 'Une matière ne peut pas commencer par @.',
+      errMax: (n, q) => `${n} : 100 heures et ${q} questions au maximum.`,
+      errGoal: 'Indique un objectif d’heures ou de questions pour au moins une matière.', errOne: 'Ajoute au moins une matière.', errStart: 'Choisis le premier jour.',
+      skipped: (l) => `Matières sans objectif non ajoutées : ${l}.`,
+      weekly: 'Plan hebdomadaire', copied: 'Lien copié.', copyFail: 'La copie a échoué ; sélectionne le lien à la main.',
+      meta: (n, d) => `${n} ${n < 2 ? 'matière' : 'matières'} · à partir du ${d}, se répète chaque semaine`,
+      badLink: 'Impossible de lire le plan de ce lien. Tu peux en créer un nouveau.',
+      ownList: 'Tu peux aussi écrire n’importe quelle autre matière.',
+      h: 'h', m: 'min', q: (n) => `${n} ${n < 2 ? 'question' : 'questions'}`,
+    },
   };
 
   const params = new URLSearchParams(location.search);
@@ -284,5 +325,5 @@ window.PLAN_I18N = (() => {
   const lang = pick((params.get('lang') || '').toLowerCase(), S) || navLang || 'tr';
   const navRegion = (navigator.language || '').split('-')[1];
   const country = pick((params.get('c') || '').toUpperCase(), COUNTRIES) || pick((navRegion || '').toUpperCase(), COUNTRIES) || DEFAULT_COUNTRY[lang];
-  return { S, LANGS, COUNTRIES, SUBJECTS, PRIVACY, lang, country };
+  return { S, LANGS, COUNTRIES, SUBJECTS: lang === 'fr' ? { ...SUBJECTS, ...SUBJECTS_FR } : SUBJECTS, PRIVACY, lang, country };
 })();
